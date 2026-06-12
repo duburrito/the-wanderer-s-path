@@ -1,0 +1,1064 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #111111 0%,
+            #050505 70%
+        );
+
+    color: white;
+    font-family: Georgia, serif;
+   
+body {
+    transition: opacity 2s;
+}
+
+.fade-out {
+    opacity: 0;
+}
+}
+
+#scene {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* =========================
+   Fog
+========================= */
+
+#fog {
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.015),
+            transparent
+        );
+
+    animation: drift 25s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes drift {
+
+    from {
+        transform: translateX(-10%);
+    }
+
+    to {
+        transform: translateX(10%);
+    }
+}
+
+/* =========================
+   Cabin Light
+========================= */
+
+#cabin-light {
+    position: absolute;
+
+    top: 18%;
+    left: 65%;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: #ffd27a;
+
+    box-shadow:
+    0 0 20px #ffd27a,
+    0 0 40px #ffd27a,
+    0 0 60px #ffd27a;
+
+    animation: cabinPulse 4s ease-in-out infinite;
+}
+
+@keyframes cabinPulse {
+
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =========================
+   Trees
+========================= */
+
+.tree {
+    position: absolute;
+    bottom: -10vh;
+
+    width: 50px;
+    height: 150vh;
+
+    background:
+        linear-gradient(
+            to right,
+            #000,
+            #050505,
+            #000
+        );
+
+    opacity: .85;
+}
+
+.tree1 {
+    left: 5%;
+}
+
+.tree2 {
+    left: 25%;
+}
+
+.tree3 {
+    right: 20%;
+}
+
+.tree4 {
+    right: 5%;
+}
+
+/* =========================
+   Objects
+========================= */
+
+.object {
+    position: absolute;
+
+    font-size: 3rem;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+
+    user-select: none;
+}
+
+.object:hover {
+    transform: scale(1.15);
+}
+
+/* =========================
+   Campfire
+========================= */
+
+#campfire {
+    bottom: 25%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 4rem;
+
+    filter:
+        drop-shadow(0 0 10px orange)
+        drop-shadow(0 0 25px orange);
+
+    animation:
+    flicker 1.5s infinite,
+    fireBob 3s ease-in-out infinite;
+}
+
+@keyframes fireBob {
+
+    0%,100% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            translateY(-2px);
+    }
+}
+
+@keyframes flicker {
+
+    0% {
+        filter:
+            drop-shadow(0 0 8px orange)
+            drop-shadow(0 0 20px orange);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 14px orange)
+            drop-shadow(0 0 35px orange);
+    }
+
+    100% {
+        filter:
+            drop-shadow(0 0 8px orange)
+            drop-shadow(0 0 20px orange);
+    }
+}
+
+/* =========================
+   Embers
+========================= */
+
+#embers {
+    position: absolute;
+
+    width: 80px;
+    height: 80px;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+.ember {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: orange;
+
+    bottom: 10px;
+
+    animation: rise linear forwards;
+
+    box-shadow:
+        0 0 4px orange,
+        0 0 8px orange;
+}
+
+@keyframes rise {
+
+    from {
+        transform:
+            translateX(0)
+            translateY(0)
+            scale(1);
+
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateX(var(--drift))
+            translateY(-140px)
+            scale(0.2);
+
+        opacity: 0;
+    }
+}
+
+/* =========================
+   Other Objects
+========================= */
+
+#file {
+    bottom: 23%;
+    left: 38%;
+}
+
+#photo {
+    bottom: 20%;
+    right: 30%;
+}
+
+#marker {
+    bottom: 22%;
+    right: 15%;
+}
+
+/* =========================
+   Dialogue
+========================= */
+
+#dialogue {
+    position: absolute;
+
+    left: 50%;
+    bottom: 40px;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+    max-width: 90%;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        rgba(0,0,0,.85);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 0 20px rgba(0,0,0,.8);
+
+    backdrop-filter:
+        blur(8px);
+
+    z-index: 100;
+}
+
+
+#dialogue-text {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+#dialogue small {
+    display: block;
+    margin-top: 10px;
+    opacity: 0.45;
+
+    animation: pulseArrow 1.5s infinite;
+}
+
+/* =========================
+   Continue Button
+========================= */
+
+#continueBtn {
+    position: absolute;
+
+    bottom: 100px;
+    right: 60px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    padding: 12px 20px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,0.2);
+
+    transition: 0.3s;
+}
+
+#continueBtn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes pulseArrow {
+
+    0%,100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+#fire-glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    left: 50%;
+    bottom: 10%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,140,0,.15),
+            transparent 70%
+        );
+
+    pointer-events: none;
+
+    animation: fireGlow 2s ease-in-out infinite;
+}
+@keyframes fireGlow {
+
+    0%,100% {
+        opacity: .6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+#fog2 {
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.02),
+            transparent
+        );
+
+    animation: driftReverse 40s linear infinite;
+
+    pointer-events: none;
+}
+@keyframes driftReverse {
+
+    from {
+        transform: translateX(10%);
+    }
+
+    to {
+        transform: translateX(-10%);
+    }
+}
+
+#vignette {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 45%,
+            rgba(0,0,0,.55) 100%
+        );
+
+    z-index: 999;
+}
+
+#file,
+#photo {
+    filter:
+        drop-shadow(0 0 8px rgba(255,180,50,.25));
+}
+
+#scene {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+
+    animation: sceneBreath 12s ease-in-out infinite;
+}
+
+@keyframes sceneBreath {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01);
+    }
+}
+
+#flower {
+    bottom: 18%;
+    left: 20%;
+    z-index: 20;
+
+    font-size: 2rem;
+
+    opacity: 0.15;
+
+    transition: all 0.3s ease;
+}
+
+#flower:hover {
+    opacity: 1;
+}
+
+#file img {
+    width: 80px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#porch-flower img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#photo img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#marker img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#flower img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#campfire img{
+    width: 80px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#cabin-light {
+    cursor: pointer;
+}
+
+.object {
+    z-index: 20;
+}
+
+body {
+    transition: opacity 1.5s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+#forest-path {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 35%;
+    height: 70%;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(80, 60, 40, 0.25),
+            transparent
+        );
+
+    clip-path: polygon(35% 100%, 65% 100%, 55% 0, 45% 0);
+
+    pointer-events: none;
+}
+
+#mask {
+    bottom: 25%;
+    left: 28%;
+}
+
+#notebook {
+    bottom: 32%;
+    right: 30%;
+}
+
+#lantern {
+    bottom: 45%;
+    left: 48%;
+}
+
+#memory {
+    bottom: 40%;
+    right: 20%;
+}
+
+#mask img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#notebook img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#lantern img{
+    width: 60px;
+    height: auto;
+
+    pointer-events: none;
+}
+
+#cabin-scene3 {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.85;
+    filter:
+        drop-shadow(0 0 12px rgba(255, 210, 122, 0.4))
+        drop-shadow(0 0 30px rgba(255, 210, 122, 0.2));
+}
+
+#cabin-scene3 img {
+    width: 180px;
+    height: auto;
+    pointer-events: none;
+}
+
+#clearing-light {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 70%;
+    height: 65%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 210, 122, 0.08),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.scene3-object img {
+    width: 90px;
+    height: auto;
+    pointer-events: none;
+}
+
+#controller {
+    bottom: 26%;
+    left: 26%;
+}
+
+#glasses {
+    bottom: 34%;
+    right: 28%;
+}
+
+#snack {
+    bottom: 20%;
+    left: 50%;
+}
+
+#porch-glow {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 190, 100, 0.18),
+            rgba(0, 0, 0, 0.9) 75%
+        );
+
+    pointer-events: none;
+}
+
+#porch-frame {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(60, 35, 20, 0.35),
+            rgba(15, 8, 5, 0.9)
+        );
+
+    border-left: 80px solid rgba(20, 10, 5, 0.9);
+    border-right: 80px solid rgba(20, 10, 5, 0.9);
+}
+
+#cabin-door {
+    position: absolute;
+
+    left: 50%;
+    top: 14%;
+
+    transform: translateX(-50%);
+
+    width: 240px;
+    height: 420px;
+
+    background:
+        linear-gradient(
+            to right,
+            #2b160b,
+            #5c3218,
+            #2b160b
+        );
+
+    border: 3px solid rgba(255, 210, 150, 0.25);
+
+    box-shadow:
+        0 0 40px rgba(255, 180, 90, 0.22),
+        inset 0 0 30px rgba(0, 0, 0, 0.7);
+
+    cursor: pointer;
+}
+
+#cabin-door::after {
+    content: "";
+    position: absolute;
+
+    right: 28px;
+    top: 50%;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    background: #d8a85a;
+
+    box-shadow:
+        0 0 10px rgba(255, 200, 120, 0.8);
+}
+
+#porch-flower {
+    left: 62%;
+    bottom: 22%;
+
+    font-size: 2.5rem;
+
+    opacity: 0.75;
+}
+
+.scene4-object {
+    z-index: 30;
+}
+
+#home-glow {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 205, 135, 0.28),
+            rgba(55, 25, 10, 0.9) 75%
+        );
+
+    pointer-events: none;
+}
+
+#home-room {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(95, 55, 28, 0.65),
+            rgba(28, 12, 6, 0.95)
+        );
+}
+
+#fireplace {
+    position: absolute;
+    left: 50%;
+    bottom: 18%;
+
+    transform: translateX(-50%);
+
+    width: 220px;
+    height: 110px;
+
+    border-radius: 12px 12px 4px 4px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 130, 40, 0.7),
+            rgba(80, 25, 10, 0.8) 55%,
+            rgba(20, 8, 4, 1) 100%
+        );
+
+    box-shadow:
+        0 0 40px rgba(255, 150, 70, 0.45),
+        0 0 90px rgba(255, 120, 40, 0.25);
+}
+
+#home-note {
+    left: 50%;
+    bottom: 42%;
+    animation: notePulse 2s ease-in-out infinite;
+    cursor: pointer;
+
+    transform: translateX(-50%);
+
+    font-size: 3rem;
+    color: #ffe0a3;
+
+    text-shadow:
+        0 0 12px rgba(255, 220, 160, 0.8);
+}
+
+@keyframes notePulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        filter: drop-shadow(0 0 8px rgba(255, 220, 160, 0.5));
+    }
+
+    50% {
+        transform: translateX(-50%) scale(1.08);
+        filter: drop-shadow(0 0 18px rgba(255, 220, 160, 0.9));
+    }
+}
+
+#window-light {
+    position: absolute;
+    right: 22%;
+    top: 20%;
+
+    width: 120px;
+    height: 160px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255, 220, 150, 0.35),
+            rgba(255, 170, 80, 0.08)
+        );
+
+    border: 2px solid rgba(255, 220, 170, 0.25);
+
+    box-shadow:
+        0 0 35px rgba(255, 210, 140, 0.25);
+}
+
+#home-room::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 35%,
+            rgba(0, 0, 0, 0.35) 100%
+        );
+
+    pointer-events: none;
+}
+
+#letterOverlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,.75);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 5000;
+}
+
+#letterCard {
+    width: min(90%, 700px);
+
+    background:
+        linear-gradient(
+            to bottom,
+            #f4ead7,
+            #e8dcc5
+        );
+
+    color: #2d1b10;
+
+    border-radius: 16px;
+
+    padding: 40px;
+
+    box-shadow:
+        0 0 50px rgba(255,220,150,.4);
+
+    font-family: Georgia, serif;
+}
+
+#letterCard h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#letterText {
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+#letterClose {
+    margin-top: 30px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    cursor: pointer;
+
+    background: #8c5b37;
+    color: white;
+
+    border-radius: 8px;
+}
+
+.firefly {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #ffe79a;
+
+    box-shadow:
+        0 0 8px #ffe79a,
+        0 0 16px #ffd36b;
+
+    animation: fireflyFloat 5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes fireflyFloat {
+    0%, 100% {
+        transform: translate(0, 0);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translate(20px, -30px);
+        opacity: 1;
+    }
+}
+
+#scene {
+    animation:
+        cameraDrift 15s ease-in-out infinite;
+}
+
+@keyframes cameraDrift {
+
+    0%,100% {
+        transform: translate(0px,0px);
+    }
+
+    50% {
+        transform: translate(-4px,-2px);
+    }
+}
+
+#ending-screen {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    animation: endingGlow 4s ease-in-out infinite;
+        animation:
+        endingZoom 20s ease-out forwards;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 205, 135, 0.28),
+            rgba(35, 15, 8, 1) 75%
+        );
+
+    color: #ffe6bd;
+
+    font-family: Georgia, serif;
+}
+
+#ending-screen h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 20px rgba(255, 210, 150, 0.8);
+}
+
+#ending-screen p {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    opacity: 0.85;
+    margin-bottom: 20px;
+}
+
+#ending-screen small {
+    opacity: 0.55;
+    letter-spacing: 3px;
+}
+
+@keyframes endingGlow {
+
+    0%,100% {
+        text-shadow:
+            0 0 20px rgba(255,210,150,.7);
+    }
+
+    50% {
+        text-shadow:
+            0 0 35px rgba(255,210,150,1),
+            0 0 60px rgba(255,210,150,.6);
+    }
+}
+
+@keyframes endingZoom {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.03);
+    }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Honey Bee</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<div id="letterOverlay" class="hidden">
+
+    <div id="letterCard">
+
+        <div id="letterContent">
+
+            <h2>For My Baby ❤️</h2>
+
+            <div id="letterText"></div>
+
+            <button id="letterClose">
+                Stay Here. Together.
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<body>
+    <div id="vignette"></div>   
+    <audio id="windAudio" loop>
+    <source src="assets/audio/wind.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="fireAudio" loop>
+    <source src="assets/audio/fire.mp3" type="audio/mpeg">
+</audio>
+<audio id="cabinAudio" loop>
+    <source src="assets/audio/cabin.mp3" type="audio/mpeg">
+</audio>
+    <div id="scene">
+    <div id="fog"></div>
+    <div id="fog2"></div>
+        <!-- Tiny distant cabin light -->
+        <div id="cabin-light"></div>
+
+        <!-- Trees -->
+        <div class="tree tree1"></div>
+        <div class="tree tree2"></div>
+        <div class="tree tree3"></div>
+        <div class="tree tree4"></div>
+
+        <!-- Interactive Objects -->
+        <div id="fire-glow"></div>
+        <div id="campfire" class="object">
+        <img src="assets/images/fire.png">
+            <div id="embers"></div>
+        </div>
+
+        <div id="file" class="object hidden">
+        <img src="assets/images/folder.png">
+        </div>
+
+        <div id="photo" class="object">
+        <img
+        id="polaroidImg"
+        src="assets/images/polaroid_blank.png"
+        >
+        </div>
+
+        <div id="marker" class="object hidden">
+        <img src="assets/images/sign.png">
+        </div>
+        <div id="flower" class="object">
+        <img src="assets/images/flower.png">
+        </div>
+
+    </div>
+
+    <div id="dialogue" class="hidden">
+        <p id="dialogue-text"></p>
+        <small>▼</small>
+    </div>
+
+    <button id="continueBtn" class="hidden">
+        Continue →
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
